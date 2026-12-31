@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e16">
+  <title>rish.infocus · 75-second slideshow</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: #090e16;
+      color: #f6faff;
+      font: 16px system-ui, sans-serif;
+    }
+    main { width: min(94vw, 1200px); padding: 14px 0; text-align: center; }
+    h1 { font-size: clamp(22px, 4vw, 32px); margin: 0 0 14px; font-weight: 600; }
+    span, a { color: #91d3c4; }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 72vh;
+      object-fit: contain;
+      background: black;
+    }
+    video:fullscreen { max-height: none; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; align-items: center; margin-top: 16px; }
+    button { background: #91d3c4; color: #090e16; font: 600 16px system-ui; padding: 13px 24px; border: 0; border-radius: 8px; cursor: pointer; }
+    a { padding: 12px 0; }
+    @media (max-height: 540px) {
+      h1 { display: none; }
+      video { max-height: 76vh; }
+      nav { margin-top: 6px; }
+      main { padding: 4px 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>rish<span>.infocus</span></h1>
+    <video id="reel" controls muted playsinline preload="metadata" poster="rish.infocus/Opening.png"
+           src="rish.infocus/rish.infocus.mp4" aria-label="Rushikesh Naik's 75-second introduction"></video>
+    <nav>
+      <button id="play" type="button">Play fullscreen · 75 sec</button>
+      <a href="rish.infocus/Monitor.html">Manual cues and pitch</a>
+    </nav>
+    <p id="message" role="status" hidden>Tap the video to play or <a href="rish.infocus/rish.infocus.mp4">open the MP4</a>.</p>
+  </main>
+  <script>
+    const reel = document.getElementById('reel');
+    const message = document.getElementById('message');
+    const showHelp = () => { message.hidden = false; };
+    reel.addEventListener('error', showHelp);
+    document.getElementById('play').addEventListener('click', () => {
+      reel.currentTime = 0;
+      reel.play().catch(showHelp);
+      if (reel.requestFullscreen) {
+        reel.requestFullscreen().catch(() => {});
+      } else if (reel.webkitEnterFullscreen) {
+        try { reel.webkitEnterFullscreen(); } catch { /* Inline playback remains available. */ }
+      }
+    });
+  </script>
+</body>
+</html>

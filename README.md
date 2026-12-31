@@ -1,5 +1,7 @@
 # rish.infocus
 
+[Play the 75-second slideshow on GitHub Pages](https://codewithrushi-111.github.io/rishi-creator-/)
+
 Rushikesh Naik's introduction reel for a 16:9 monitor. The silent 75-second cut shows photos for 73 seconds and ends with a two-second title card.
 
 - [75-second reel](rish.infocus/rish.infocus.mp4)
