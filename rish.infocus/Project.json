@@ -1,0 +1,271 @@
+ [
+  {
+    "scene": 1,
+    "seconds": 9,
+    "title": "Rushikesh Naik",
+    "detail": "AI ENGINEER",
+    "photos": [
+      [
+        11,
+        0.37
+      ],
+      [
+        23,
+        0.53
+      ]
+    ],
+    "style": "intro",
+    "speech": "Hey, I'm Rushikesh Naik, an AI engineer at Gaana. But there's a lot more to my story than writing code."
+  },
+  {
+    "scene": 3,
+    "seconds": 5,
+    "title": "5× NATIONAL HACKATHON WINNER",
+    "detail": "",
+    "photos": [
+      [
+        27,
+        0.59
+      ],
+      [
+        3,
+        0.58
+      ],
+      [
+        7,
+        0.28
+      ]
+    ],
+    "style": "gallery",
+    "speech": "One of the highlights for me has been winning five national hackathons."
+  },
+  {
+    "scene": 4,
+    "seconds": 6,
+    "title": "INTERNATIONAL MENTOR | HACKATHON JUDGE",
+    "detail": "",
+    "photos": [
+      [
+        25,
+        0.4
+      ],
+      [
+        19,
+        0.42
+      ],
+      [
+        26,
+        0.5
+      ]
+    ],
+    "style": "gallery",
+    "speech": "I've mentored teams at international hackathons and served as a judge at two hackathons."
+  },
+  {
+    "scene": 5,
+    "seconds": 7,
+    "title": "HOST | ORGANIZER | COMMUNITY BUILDER",
+    "detail": "ImpicDev",
+    "photos": [
+      [
+        8,
+        0.42
+      ],
+      [
+        17,
+        0.48
+      ],
+      [
+        20,
+        0.5
+      ]
+    ],
+    "style": "gallery",
+    "speech": "I've also hosted and organized tech events. Through ImpicDev, I'm building a community where developers can learn together."
+  },
+  {
+    "scene": 6,
+    "seconds": 6,
+    "title": "AI SESSIONS | WORKSHOPS",
+    "detail": "",
+    "photos": [
+      [
+        14,
+        0.55
+      ],
+      [
+        16,
+        0.68
+      ],
+      [
+        13,
+        0.54
+      ]
+    ],
+    "style": "gallery",
+    "speech": "I've run AI workshops where people get to try new tools and see what they can build."
+  },
+  {
+    "scene": 6,
+    "seconds": 6,
+    "title": "TECH COMMUNITIES | PROJECTS",
+    "detail": "",
+    "photos": [
+      [
+        5,
+        0.61
+      ],
+      [
+        2,
+        0.54
+      ],
+      [
+        18,
+        0.5
+      ]
+    ],
+    "style": "gallery",
+    "speech": "Some of my biggest lessons came from building real projects alongside other developers."
+  },
+  {
+    "scene": 7,
+    "seconds": 7,
+    "title": "Insights from tech leaders I’ve met",
+    "detail": "",
+    "photos": [
+      [
+        22,
+        0.12
+      ],
+      [
+        15,
+        0.47
+      ],
+      [
+        24,
+        0.45
+      ]
+    ],
+    "style": "gallery",
+    "speech": "I've also met some incredible tech leaders. Hearing their insights made me think about how much we can learn from each other."
+  },
+  {
+    "scene": 8,
+    "seconds": 6,
+    "title": "AI | CODING | HACKATHONS | PROJECTS",
+    "detail": "",
+    "photos": [
+      [
+        23,
+        0.54
+      ],
+      [
+        4,
+        0.5
+      ],
+      [
+        19,
+        0.5
+      ]
+    ],
+    "style": "gallery",
+    "speech": "That's why I started rish.infocus. We'll explore AI, write code, and build projects together."
+  },
+  {
+    "scene": 8,
+    "seconds": 5.5,
+    "title": "CAREERS | OPPORTUNITIES",
+    "detail": "Mistakes and lessons learned",
+    "photos": [
+      [
+        12,
+        0.68
+      ],
+      [
+        1,
+        0.5
+      ],
+      [
+        6,
+        0.95
+      ]
+    ],
+    "style": "gallery",
+    "speech": "I'll share career tips, opportunities I've come across, and the mistakes I've made along the way."
+  },
+  {
+    "scene": 9,
+    "seconds": 6.5,
+    "title": "Understand it. Build with it. Grow through it.",
+    "detail": "",
+    "photos": [
+      [
+        21,
+        0.5
+      ],
+      [
+        18,
+        0.5
+      ],
+      [
+        7,
+        0.28
+      ]
+    ],
+    "style": "gallery",
+    "speech": "I want you to understand how technology works, build something with it, and grow through the experience."
+  },
+  {
+    "scene": 9,
+    "seconds": 4,
+    "title": "Stay connected",
+    "detail": "rish.infocus",
+    "photos": [
+      [
+        5,
+        0.6
+      ],
+      [
+        10,
+        0.5
+      ],
+      [
+        9,
+        0.75
+      ]
+    ],
+    "style": "gallery",
+    "speech": "Follow along for practical tips and honest stories from tech."
+  },
+  {
+    "scene": 9,
+    "seconds": 5,
+    "title": "Join the community",
+    "detail": "ImpicDev   |   Links in bio",
+    "photos": [
+      [
+        6,
+        0.95
+      ],
+      [
+        2,
+        0.54
+      ],
+      [
+        14,
+        0.55
+      ]
+    ],
+    "style": "gallery",
+    "speech": "Check the links in my bio to connect with me and join ImpicDev."
+  },
+  {
+    "scene": 9,
+    "seconds": 2,
+    "title": "rish.infocus",
+    "detail": "BUILD. LEARN. SHARE. REPEAT.",
+    "photos": [],
+    "style": "brand",
+    "speech": "We're just getting started."
+  }
+]

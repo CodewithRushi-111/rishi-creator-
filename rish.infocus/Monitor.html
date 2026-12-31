@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rish.infocus · Monitor playback</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:32px;background:#080e18;color:#f2f7ff;font:17px/1.55 'Segoe UI',sans-serif}
+h1{font-size:32px;margin:0 0 16px;font-style:italic;letter-spacing:.06em}
+b,th{color:#65f6d3}video{display:block;width:100%;max-height:60vh;background:black;aspect-ratio:16/9}
+#stage{position:relative;background:#090e16;aspect-ratio:16/9;max-height:60vh;margin:auto}
+#stage:fullscreen{max-height:none;width:100vw;height:100vh;cursor:none}
+#stage img{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;opacity:0;transition:opacity .87s ease-in-out}
+#stage img.current{opacity:1}
+video:fullscreen{max-height:none;object-fit:contain;cursor:none}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+button,select{border:1px solid #435264;border-radius:8px;color:white;background:#142332;font:600 16px 'Segoe UI';padding:12px 16px;cursor:pointer}
+button:first-child{background:#65f6d3;color:#051620}button:hover{border-color:#65f6d3}
+p{color:#b0c1d3}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #253544}
+td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}td:nth-child(2){width:31%}
+tr[data-active=true]{background:#143237}tbody tr{cursor:pointer}tbody tr:hover{background:#162b38}
+small{display:block;color:#a6c6d6}details{margin:30px 0}summary{cursor:pointer;color:#65f6d3}
+#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:16px}
+img{width:100%;height:150px;object-fit:contain}
+@media print{body{color:#111;background:white;padding:0;font-size:11pt}video,nav,details,.controls{display:none}table{font-size:10pt}tr{break-inside:avoid}th,td{padding:6px;border-color:#ccc}th,b,small,p{color:#123}h1,h2{margin:4px 0}}
+</style>
+<h1>rish<b>.infocus</b></h1>
+<div id="stage" hidden></div>
+<video id="monitor" src="rish.infocus.mp4" poster="Opening.png" playsinline muted preload="auto"></video>
+<nav>
+<button id="manual">Manual cues</button>
+<button id="play">Play fullscreen</button>
+<label>Speed <select id="speed"><option value="1">100%</option><option value="1.25">125%</option><option value=".9">90%</option><option value=".8">80%</option><option value=".75">75%</option></select></label>
+<button id="print">Print guide</button>
+</nav>
+<p class="controls">Space pauses or resumes. Use ← and → to move between cues. Manual mode holds each slide until you press → or Space. Esc exits fullscreen. Select a row to preview a cue.</p>
+<h2>Pitch timing</h2>
+<p id="duration"></p>
+<table><thead><tr><th>Time</th><th>Scene and visual</th><th>Spoken line</th></tr></thead><tbody id="guide"></tbody></table>
+<details><summary>Photo index and project editing</summary>
+<p>Open Project.json in a text editor. Change the titles, details, durations in seconds or photo numbers. The second value in each photo pair sets the vertical crop from 0 at the top to 1 at the bottom. To use a new photo, put it in Photos and replace the number with its quoted filename. The opening uses two side portraits. The other photo slides use three images.</p>
+<p>Install Python, FFmpeg and the Python packages Pillow, numpy and opencv-python. From this folder run <code>python Render.py</code> to refresh the video, screens and cue sheet. Use <code>python Render.py --preview</code> for a contact sheet in the parent folder.</p>
+<div id="photos"></div></details>
+<script src="Cues.js"></script>
+<script>
+const video=document.getElementById('monitor'), speed=document.getElementById('speed')
+const starts=[0]
+for(const cue of cues) starts.push(starts.at(-1)+Math.round(cue.seconds*30)/30)
+const clock=t=>Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0')
+let index=0, manual=false
+const stage=document.getElementById('stage')
+const slides=cues.map((cue,i)=>{
+  const img=document.createElement('img')
+  img.src='Slides/'+String(i+1).padStart(2,'0')+'.png'
+  img.alt=cue.title
+  stage.append(img)
+  return img
+})
+function setMode(hold){
+  manual=hold
+  stage.hidden=!hold
+  video.hidden=hold
+  if(hold) video.pause()
+}
+function show(i){
+  index=Math.max(0,Math.min(cues.length-1,i))
+  if(manual) slides.forEach((slide,n)=>slide.classList.toggle('current',n===index))
+  else video.currentTime=starts[index]+(index===0?0:.9)
+  highlight()
+}
+function highlight(){
+  for(const [i,row] of [...guide.rows].entries()) row.dataset.active=i===index
+}
+function sheet(){
+  guide.replaceChildren()
+  const rate=Number(speed.value)
+  video.playbackRate=rate
+  duration.textContent=clock(starts.at(-1)/rate)+' at '+Math.round(rate*100)+'% speed · '+Math.round(cues.map(c=>c.speech).join(' ').split(/\s+/).length*60*rate/starts.at(-1))+' words per minute'
+  cues.forEach((cue,i)=>{
+    const row=guide.insertRow()
+    row.insertCell().textContent=clock(starts[i]/rate)+' – '+clock(starts[i+1]/rate)
+    const visual=row.insertCell()
+    visual.textContent=cue.scene+' · '+cue.title
+    const extra=document.createElement('small')
+    extra.textContent=[cue.detail, cue.photos.map(p=>String(p[0]).padStart(2,'0')).join(' / ')].filter(Boolean).join(' · ')
+    visual.append(extra)
+    row.insertCell().textContent=cue.speech
+    row.onclick=()=>{video.pause();show(i)}
+  })
+  highlight()
+}
+speed.onchange=sheet
+function start(hold){
+  setMode(hold)
+  if(hold){
+    show(0)
+    stage.requestFullscreen()
+  }else{
+    video.requestFullscreen()
+    video.currentTime=0
+    video.play()
+  }
+}
+document.getElementById('play').onclick=()=>start(false)
+document.getElementById('manual').onclick=()=>start(true)
+document.getElementById('print').onclick=()=>window.print()
+video.ontimeupdate=()=>{
+  if(!manual){
+    index=starts.slice(0,-1).findLastIndex(start=>video.currentTime>=start)
+    highlight()
+  }
+}
+document.onkeydown=e=>{
+  if(e.target===speed && !document.fullscreenElement) return
+  if(!['ArrowLeft','ArrowRight',' ','Home'].includes(e.key)) return
+  e.preventDefault()
+  if(e.repeat && manual) return
+  if(e.key===' '){
+    if(manual) show(index+1)
+    else if(video.paused) video.play()
+    else video.pause()
+  }else show(e.key==='Home'?0:index+(e.key==='ArrowRight'?1:-1))
+}
+for(let i=1;i<=27;i++){
+
+  const name=String(i).padStart(2,'0')
+  const panel=document.createElement('div')
+  const img=document.createElement('img')
+  img.src='Photos/'+name+(i>=26?'.png':'.jpeg')
+  panel.append(img,name)
+  photos.append(panel)
+}
+sheet()
+</script>
+</html>
